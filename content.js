@@ -148,11 +148,13 @@ window.CONTENT = {
       stack: ["R", "olsrr", "MASS", "lmtest", "mctest", "ggplot2", "R Markdown"],
       stat: { value: "1,000", label: "2025 NYPD 911 calls modelled" },
       repo: "https://github.com/DawsonConlon/NYC-Emergency-Response-Time-Modelling-in-R",
-      blurb: "Can time of day, location, call type and dispatch delay predict how long NYPD units take to reach a 911 call?",
+      blurb: "Our goal was to find out whether a statistically significant regression model could predict how long NYPD units take to reach a 911 call in New York City (dispatch to arrival), which factors matter most, and how much of the variation in response time those factors can explain, using 1,000 calls from 2025.",
       bullets: [
-        "Built a multiple linear regression model in R of 2025 NYPD 911 response times from NYC Open Data, moving from an additive model through a quadratic dispatch-delay term, interaction terms and best-subset selection (olsrr) (team of 4)",
+        "Built a multiple linear regression model in R of 2025 NYPD 911 response times from NYC Open Data (the dispatchers' ICAD system), narrowing 20 source columns to 5 predictors: call type, latitude, longitude, dispatch delay and time of day (team of 4)",
+        "Moved from an additive model through a quadratic dispatch-delay term, interaction terms and best-subset selection (olsrr), dropping call type after the higher-order term made all 7 categories non-significant",
         "Raised adjusted R² from 0.093 to 0.153 and reduced residual standard error from 4,086 seconds to 58.16 seconds with a Box-Cox transformation (λ = 0.17), which also fixed non-constant error variance (Breusch-Pagan p from ≈ 0 to 0.459)",
-        "Checked leverage, Cook's distance and VIF, identified missing variables such as call priority as the main limit on the model, and proposed banded response times with logistic regression as future work",
+        "Checked model health with Shapiro-Wilk, Cook's distance (no points above 1), leverage (26 points above the 3p/n cut-off of 0.036) and VIF, keeping polynomial and interaction terms despite high VIFs",
+        "Concluded that the data, not the method, limited the model, recommending call priority as a key missing variable and proposing banded response times (under 5, 5 to 10, 10 to 15 min) with logistic regression as future work",
       ],
     },
     {
