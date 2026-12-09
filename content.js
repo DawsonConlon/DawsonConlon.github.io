@@ -122,7 +122,7 @@ window.CONTENT = {
       ],
     },
     {
-      title: "First Responder Efficiency",
+      title: "First Responder Efficiency: Relational Database and Analysis",
       badge: "MDSA Group Project · DATA 604",
       dates: "Nov 2026 - Dec 2026",
       kind: "Team of 4 · I owned the Waterloo data",
