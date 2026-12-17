@@ -14,9 +14,16 @@
   <link rel="stylesheet" href="styles.css" />
   <script>
     try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    // Opening reveal: once per visit (browser tab), only when landing at the top, and never with reduced motion
+    if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let seen = false;
+      try { seen = sessionStorage.getItem("introSeen"); sessionStorage.setItem("introSeen", "1"); } catch (e) {}
+      if (!seen) document.documentElement.classList.add("intro");
+    }
   </script>
 </head>
 <body>
+  <div class="intro-mask" id="introMask" aria-hidden="true"><canvas id="introCanvas"></canvas></div>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav" id="nav">
@@ -88,7 +95,7 @@
     <section class="section" id="experience">
       <div class="wrap">
         <p class="eyebrow mono">// experience</p>
-        <h2>Where I've <span class="grad">worked</span></h2>
+        <h2>Where I've&nbsp;<span class="grad">worked</span></h2>
         <ol class="timeline" id="timeline"></ol>
       </div>
     </section>
@@ -97,7 +104,7 @@
     <section class="section" id="projects">
       <div class="wrap">
         <p class="eyebrow mono">// projects</p>
-        <h2>Things I've <span class="grad">built</span></h2>
+        <h2>Things I've&nbsp;<span class="grad">built</span></h2>
         <div class="filters" id="filters" role="toolbar" aria-label="Filter projects"></div>
         <div class="project-grid" id="projectGrid"></div>
         <p class="empty mono" id="emptyMsg" hidden>No projects in this category yet.</p>
