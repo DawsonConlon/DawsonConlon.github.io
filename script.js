@@ -168,6 +168,15 @@
       }
       return figure(p, i, i === 0 ? "hk-photo-hero" : "hk-photo-wide");
     }).join("");
+    // Skeleton: shimmer in each frame until its photo has loaded (or failed), then fade the photo in
+    document.querySelectorAll("#hkGallery .hk-zoom").forEach((frame) => {
+      const img = frame.querySelector("img");
+      if (img.complete && img.naturalWidth) return;
+      const done = () => frame.classList.remove("is-loading");
+      frame.classList.add("is-loading");
+      img.addEventListener("load", done, { once: true });
+      img.addEventListener("error", done, { once: true });
+    });
     $("#hkSteps").innerHTML = HK.steps.map((s, i) => `
       <li class="reveal"><span class="hk-num mono">${String(i + 1).padStart(2, "0")}</span>
         <div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div></li>`).join("");
