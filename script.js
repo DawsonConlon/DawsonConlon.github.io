@@ -510,7 +510,7 @@
     }));
     let t = 0, prev = 0, opened = false;
     const skip = () => { t = Math.max(t, T.chaos + T.line); };
-    const skips = ["wheel", "pointerdown", "touchstart", "keydown", "scroll"];
+    const skips = ["wheel", "pointerdown", "touchstart", "keydown"]; // not "scroll": a refresh restores scroll position
     skips.forEach((e) => addEventListener(e, skip, { passive: true }));
     const finish = () => {
       document.documentElement.classList.remove("intro"); mask.remove();
@@ -523,8 +523,10 @@
       const k = Math.min(1, Math.max(0, (t - T.chaos - T.line) / T.open));
       const gap = full * (k < 0.5 ? 8 * k ** 4 : 1 - (-2 * k + 2) ** 4 / 2);
       if (k > 0 && !opened) {
-        opened = settling = held = true;
-        pts.forEach((p) => { p.ox = (Math.random() - 0.5) * W * 0.5; p.oy = (Math.random() - 0.5) * H * 0.7; p.ovx = p.ovy = 0; });
+        opened = true;
+        // scatter the hero's points only if the hero is on screen to be seen settling
+        if (heroVisible) settling = held = true;
+        if (heroVisible) pts.forEach((p) => { p.ox = (Math.random() - 0.5) * W * 0.5; p.oy = (Math.random() - 0.5) * H * 0.7; p.ovx = p.ovy = 0; });
       }
       if (k > 0.5) held = false;
       if (k >= 1) return finish();

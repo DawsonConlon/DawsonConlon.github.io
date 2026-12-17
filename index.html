@@ -14,11 +14,11 @@
   <link rel="stylesheet" href="styles.css" />
   <script>
     try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-    // Opening reveal: once per visit (browser tab), only when landing at the top, and never with reduced motion
-    if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      let seen = false;
-      try { seen = sessionStorage.getItem("introSeen"); sessionStorage.setItem("introSeen", "1"); } catch (e) {}
-      if (!seen) document.documentElement.classList.add("intro");
+    // Opening reveal: plays on every load and refresh. Skipped for reduced motion, and when someone first
+    // arrives through a link to a section (such as /#projects).
+    const nav = performance.getEntriesByType("navigation")[0];
+    if ((!location.hash || (nav && nav.type === "reload")) && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("intro");
     }
   </script>
 </head>
