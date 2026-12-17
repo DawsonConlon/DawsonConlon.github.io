@@ -284,6 +284,34 @@
     try { localStorage.setItem("theme", next); } catch (e) {}
   });
 
+  /* ---------- No orphans ----------
+     text-wrap: pretty handles most single-word last lines; this guarantees the rest by keeping the last two
+     words together, unless the pair is wider than its column (long words on a narrow phone). */
+  const tails = [];
+  document.querySelectorAll("main :is(h2, h3, p, li, dd, span, b, figcaption, .project-meta)").forEach((n) => {
+    const last = n.lastChild;
+    if (!last || last.nodeType !== 3 || n.closest("button:not(.hk-zoom), #status, .hero-role, .hero-name, .metric-value")) return;
+    const cut = last.data.match(/\S*\w\S*\s+(?:[^\w\s]+\s+)?\S*\w\S*\s*$/); // a lone "&" or "–" is not a word
+    if (!cut || getComputedStyle(n).display.includes("flex")) return;
+    const tail = el("text-tail", "tail"); // own tag, so rules written for span never touch it
+    tail.append(last.splitText(cut.index));
+    n.append(tail);
+    tails.push(tail);
+  });
+  const keepTails = () => {
+    tails.forEach((t) => t.classList.add("keep"));
+    const fits = tails.map((t) => {
+      let box = t.parentElement;
+      while (getComputedStyle(box).display === "inline") box = box.parentElement;
+      const cs = getComputedStyle(box);
+      return t.offsetWidth <= box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + 1;
+    });
+    tails.forEach((t, i) => t.classList.toggle("keep", fits[i]));
+  };
+  keepTails();
+  addEventListener("resize", keepTails);
+  document.fonts && document.fonts.ready.then(keepTails);
+
   /* ---------- Hero canvas: a live scatter plot fitting its own regression line ----------
      Fills the whole hero. Points steer around the text block, and connecting lines and the
      regression line are never drawn over it, so nothing crosses the words. */
@@ -324,11 +352,14 @@
     // keep points below the fixed nav bar so nothing sits behind the menu links
     const navEl = $("#nav");
     yMin = Math.max(0.03, ((navEl ? navEl.getBoundingClientRect().height : 0) + 10) / H);
-    const n = Math.round(Math.min(110, (W * H) / 12000));
+    const n = Math.round(Math.min(150, (W * H) / 9000));
     pts = [];
     let guard = 0;
     while (pts.length < n && guard++ < 5000) {
-      const x = Math.random(), y = 0.72 - 0.4 * x + (Math.random() - 0.5) * 0.95;
+      // one point in six goes to the open lower right, which the trend alone leaves thin
+      const fill = W > 720 && pts.length % 6 === 0;
+      const x = fill ? 0.6 + Math.random() * 0.4 : Math.random();
+      const y = fill ? 0.55 + Math.random() * 0.36 : 0.72 - 0.4 * x + (Math.random() - 0.5) * 0.95;
       if (y < yMin || y > 0.97 || inZone(x * W, y * H)) continue;
       pts.push({ x, y, vx: (Math.random() - 0.5) * 0.0006, vy: (Math.random() - 0.5) * 0.0006, r: 1.5 + Math.random() * 2.2, ox: 0, oy: 0, ovx: 0, ovy: 0 });
     }
