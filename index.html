@@ -14,9 +14,12 @@
   <link rel="stylesheet" href="styles.css" />
   <script>
     try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    // Opening reveal: only for a fresh landing at the top of the page, and never with reduced motion
+    if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("intro");
   </script>
 </head>
 <body>
+  <div class="intro-mask" id="introMask" aria-hidden="true"><canvas id="introCanvas"></canvas></div>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav" id="nav">

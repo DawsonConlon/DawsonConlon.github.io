@@ -278,7 +278,7 @@
 
   /* ---------- Theme toggle ---------- */
   $("#themeToggle").addEventListener("click", () => {
-    const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    const cur = document.documentElement.dataset.theme || "dark";
     const next = cur === "light" ? "dark" : "light";
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem("theme", next); } catch (e) {}
@@ -339,7 +339,10 @@
   const FLOW = { radius: 190, push: 3400, drag: 5, spring: 13, damping: 4 };
   const mouse = { cx: 0, cy: 0, x: 0, y: 0, vx: 0, vy: 0, on: false, fresh: true };
   const posX = (p) => p.x * W + p.ox, posY = (p) => p.y * H + p.oy;
+  // Opening reveal: points are held scattered, then released to spring into their places
+  let settling = false, held = false;
   const flow = (dt) => {
+    if (held) return;
     if (mouse.on) {
       const base = cv.getBoundingClientRect();
       const x = mouse.cx - base.left, y = mouse.cy - base.top;
@@ -365,17 +368,17 @@
       p.ovx = (p.ovx + ax * dt) * damp; p.ovy = (p.ovy + ay * dt) * damp;
       const ox = p.ox + p.ovx * dt, oy = p.oy + p.ovy * dt, bx = p.x * W, by = p.y * H;
       // slide along the text block instead of being pushed behind the words
-      if (!inZone(bx + ox, by + oy) || inZone(posX(p), posY(p))) { p.ox = ox; p.oy = oy; }
+      if (settling || !inZone(bx + ox, by + oy) || inZone(posX(p), posY(p))) { p.ox = ox; p.oy = oy; }
       else if (!inZone(bx + ox, by + p.oy)) { p.ox = ox; p.ovy = 0; }
       else if (!inZone(bx + p.ox, by + oy)) { p.oy = oy; p.ovx = 0; }
       else { p.ovx = p.ovy = 0; }
     });
   };
   const draw = () => {
-    const a1 = css("--accent"), a2 = css("--accent-2"), line = css("--line");
+    const a1 = css("--spark"), a2 = css("--mark"), line = css("--grid");
     ctx.clearRect(0, 0, W, H);
     // grid across the whole hero (faint background texture)
-    ctx.strokeStyle = line; ctx.globalAlpha = 0.55; ctx.lineWidth = 1;
+    ctx.strokeStyle = line; ctx.globalAlpha = 1; ctx.lineWidth = 1;
     const g = 56;
     for (let x = (W % g) / 2; x < W; x += g) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
     for (let y = (H % g) / 2; y < H; y += g) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
@@ -392,7 +395,7 @@
     ctx.globalAlpha = 1;
     // least-squares fit, drawn everywhere except over the text block
     let sx = 0, sy = 0, sxy = 0, sxx = 0;
-    pts.forEach((p) => { const x = posX(p) / W, y = posY(p) / H; sx += x; sy += y; sxy += x * y; sxx += x * x; });
+    pts.forEach((p) => { const x = settling ? p.x : posX(p) / W, y = settling ? p.y : posY(p) / H; sx += x; sy += y; sxy += x * y; sxx += x * x; });
     const n = pts.length, m = (n * sxy - sx * sy) / (n * sxx - sx * sx || 1), b = (sy - m * sx) / n;
     ctx.save();
     if (zone) {
@@ -454,6 +457,77 @@
     }, { passive: true });
     document.documentElement.addEventListener("pointerleave", () => { mouse.on = false; });
   }
+  /* ---------- Opening reveal: chaos, a line through it, then order ----------
+     Noise fills the screen, a thin line is drawn where the hero's regression line sits, and the mask opens
+     from that line. The hero's own points start scattered and spring into place as it opens.
+     Scrolling, clicking, tapping or pressing a key skips ahead to the opening. */
+  const mask = $("#introMask");
+  if (document.documentElement.classList.contains("intro")) {
+    const ic = $("#introCanvas"), ix = ic.getContext("2d");
+    const T = { chaos: 0.9, line: 0.7, open: 1.3 };
+    const iw = mask.clientWidth, ih = mask.clientHeight;
+    ic.width = iw * dpr; ic.height = ih * dpr; ix.scale(dpr, dpr);
+    const hot = css("--spark"), cool = css("--mark");
+    let sx = 0, sy = 0, sxy = 0, sxx = 0;
+    pts.forEach((p) => { sx += p.x; sy += p.y; sxy += p.x * p.y; sxx += p.x * p.x; });
+    const n = pts.length || 1, m = (n * sxy - sx * sy) / (n * sxx - sx * sx || 1), b = (sy - m * sx) / n;
+    const yl = b * H, yr = (m + b) * H;
+    const full = Math.max(yl, yr, ih - yl, ih - yr) + 20;
+    const noise = Array.from({ length: Math.round(Math.min(320, Math.max(110, (iw * ih) / 4200))) }, () => ({
+      x: Math.random() * iw, y: Math.random() * ih, a: Math.random() * 6.28, v: 90 + Math.random() * 240,
+      r: 1.5 + Math.random() * 2.6, c: Math.random() < 0.4 ? hot : cool,
+    }));
+    let t = 0, prev = 0, opened = false;
+    const skip = () => { t = Math.max(t, T.chaos + T.line); };
+    const skips = ["wheel", "pointerdown", "touchstart", "keydown", "scroll"];
+    skips.forEach((e) => addEventListener(e, skip, { passive: true }));
+    const finish = () => {
+      document.documentElement.classList.remove("intro"); mask.remove();
+      skips.forEach((e) => removeEventListener(e, skip));
+      setTimeout(() => { settling = false; }, 1600);
+    };
+    const frame = (now) => {
+      const dt = prev ? Math.min(0.033, (now - prev) / 1000) : 0; prev = now; t += dt;
+      const drawn = Math.min(1, Math.max(0, (t - T.chaos) / T.line)), lineX = iw * (1 - (1 - drawn) ** 3);
+      const k = Math.min(1, Math.max(0, (t - T.chaos - T.line) / T.open));
+      const gap = full * (k < 0.5 ? 8 * k ** 4 : 1 - (-2 * k + 2) ** 4 / 2);
+      if (k > 0 && !opened) {
+        opened = settling = held = true;
+        pts.forEach((p) => { p.ox = (Math.random() - 0.5) * W * 0.5; p.oy = (Math.random() - 0.5) * H * 0.7; p.ovx = p.ovy = 0; });
+      }
+      if (k > 0.5) held = false;
+      if (k >= 1) return finish();
+      ix.clearRect(0, 0, iw, ih);
+      noise.forEach((q) => {
+        q.a += (Math.random() - 0.5) * 14 * dt; // erratic heading
+        q.x = (q.x + Math.cos(q.a) * q.v * dt + iw) % iw;
+        q.y = (q.y + Math.sin(q.a) * q.v * dt + ih) % ih;
+        // swept outward by the edge of the opening
+        const mid = yl + (yr - yl) * (q.x / iw), off = q.y - mid;
+        if (k > 0 && Math.abs(off) < gap + 8) q.y = mid + (off < 0 ? -1 : 1) * (gap + 8);
+      });
+      ix.strokeStyle = cool; ix.lineWidth = 1;
+      for (let i = 0; i < noise.length; i++) for (let j = i + 1; j < noise.length; j++) {
+        const p = noise[i], q = noise[j], d = Math.hypot(p.x - q.x, p.y - q.y);
+        if (d < 80) { ix.globalAlpha = (1 - d / 80) * 0.4; ix.beginPath(); ix.moveTo(p.x, p.y); ix.lineTo(q.x, q.y); ix.stroke(); }
+      }
+      ix.globalAlpha = 0.95;
+      noise.forEach((q) => { ix.fillStyle = q.c; ix.beginPath(); ix.arc(q.x, q.y, q.r, 0, Math.PI * 2); ix.fill(); });
+      // the line, which splits into the two edges of the opening
+      ix.globalAlpha = 1; ix.strokeStyle = hot; ix.lineWidth = 3;
+      if (drawn > 0) [-1, 1].forEach((s) => {
+        ix.beginPath(); ix.moveTo(0, yl + s * gap); ix.lineTo(lineX, yl + (yr - yl) * (lineX / iw) + s * gap); ix.stroke();
+      });
+      if (k > 0) {
+        const far = full * 3, px = (x, y) => `${x}px ${y.toFixed(1)}px`;
+        mask.style.clipPath = `polygon(${[
+          px(0, -far), px(iw, -far), px(iw, yr - gap), px(0, yl - gap),
+          px(0, yl + gap), px(iw, yr + gap), px(iw, far), px(0, far)].join(",")})`;
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  } else mask.remove();
   // redraw once on theme change for reduced-motion users
   $("#themeToggle").addEventListener("click", () => reduced && draw());
 })();
