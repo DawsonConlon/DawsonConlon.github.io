@@ -1,9 +1,14 @@
 # Dawson Conlon · Portfolio
 
-Static site (HTML + CSS + vanilla JS). No build step, so GitHub Pages serves it as-is.
+Static site (HTML + CSS + vanilla JS). GitHub Pages serves the files as-is; the only step is
+`node build.mjs` after editing `content.js` (see below).
 
 ## Edit content
-All text lives in `content.js`. The experience and project bullets are copied verbatim from
+All text lives in `content.js`. After editing it, run `node build.mjs` to write the text into
+`index.html` (so the page reads fine without JavaScript, for link previews and search engines).
+`node build.mjs --check` tells you if `index.html` is out of date.
+
+The experience and project bullets are copied verbatim from
 `cv/master_resume_projects.json` and `01-candidate-profile.md` in the job-search workspace.
 Keep every number identical to those sources.
 

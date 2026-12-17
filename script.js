@@ -7,33 +7,30 @@
     if (html != null) n.innerHTML = html;
     return n;
   };
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Links & static text ---------- */
-  $("#status").textContent = C.status;
-  $("#pitch").textContent = C.pitch;
+  /* The page text itself is written into index.html from content.js by build.mjs (node build.mjs),
+     so it reads fine without JavaScript. This file only adds motion and interaction on top. */
   $("#year").textContent = new Date().getFullYear();
-  ["#resumeBtn", "#resumeBtn2"].forEach((s) => ($(s).href = C.links.resume));
-  ["#ghBtn", "#ghBtn2"].forEach((s) => ($(s).href = C.links.github));
-  ["#liBtn", "#liBtn2"].forEach((s) => ($(s).href = C.links.linkedin));
-  const mail = $("#mailLink");
-  mail.href = "mailto:" + C.links.email;
-  mail.textContent = C.links.email;
 
   /* ---------- Typing roles ---------- */
   const roleEl = $("#roleText");
   if (reduced) {
     roleEl.textContent = C.roles.join(" · ");
   } else {
+    // Types each role once, then settles on the first one and the caret fades out
+    const order = [...C.roles, C.roles[0]];
     let r = 0, i = 0, deleting = false;
     const tick = () => {
-      const word = C.roles[r];
+      const word = order[r];
       i += deleting ? -1 : 1;
       roleEl.textContent = word.slice(0, i);
       let delay = deleting ? 45 : 85;
-      if (!deleting && i === word.length) { deleting = true; delay = 1600; }
-      else if (deleting && i === 0) { deleting = false; r = (r + 1) % C.roles.length; delay = 300; }
+      if (!deleting && i === word.length) {
+        if (r === order.length - 1) { setTimeout(() => $(".caret").classList.add("done"), 1200); return; }
+        deleting = true; delay = 1600;
+      }
+      else if (deleting && i === 0) { deleting = false; r++; delay = 300; }
       setTimeout(tick, delay);
     };
     tick();
@@ -41,16 +38,6 @@
 
   /* ---------- Metrics ---------- */
   const fmt = (v, d = 0) => v.toLocaleString("en-CA", { minimumFractionDigits: d, maximumFractionDigits: d });
-  const metrics = $("#metrics");
-  C.metrics.forEach((m) => {
-    const card = el("div", "metric reveal");
-    card.innerHTML = `
-      <div class="metric-value grad" data-target="${m.value}" data-dec="${m.decimals || 0}"
-           data-pre="${esc(m.prefix || "")}" data-suf="${esc(m.suffix || "")}">${esc(m.prefix || "")}${fmt(m.value, m.decimals)}${esc(m.suffix || "")}</div>
-      <p class="metric-label">${esc(m.label)}</p>
-      <span class="metric-src">${esc(m.src)}</span>`;
-    metrics.appendChild(card);
-  });
   const countUp = (node) => {
     const t = +node.dataset.target, d = +node.dataset.dec, pre = node.dataset.pre, suf = node.dataset.suf;
     if (reduced) return;
@@ -65,33 +52,8 @@
     requestAnimationFrame(step);
   };
 
-  /* ---------- About ---------- */
-  $("#aboutText").innerHTML = C.about.map((p) => `<p>${esc(p)}</p>`).join("");
-  $("#facts").innerHTML = C.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
-
-  /* ---------- Experience ---------- */
+  /* ---------- Experience: show / hide details ---------- */
   const tl = $("#timeline");
-  C.experience.forEach((j, idx) => {
-    const li = el("li", "job reveal");
-    const id = "job-body-" + idx;
-    li.innerHTML = `
-      <article class="job-card">
-        <div class="job-top">
-          <div><h3>${esc(j.title)}</h3><div class="job-org">${esc(j.org)} · ${esc(j.place)}</div></div>
-          <span class="job-dates">${esc(j.dates)}</span>
-        </div>
-        <p class="job-headline">${esc(j.headline)}</p>
-        <ul class="tags">${j.tags.map((t) => `<li class="tag">${esc(t)}</li>`).join("")}</ul>
-        <button class="job-toggle" aria-expanded="${idx === 0}" aria-controls="${id}">
-          <span class="chev">▸</span> <span class="lbl">${idx === 0 ? "Hide details" : "Show details"}</span>
-        </button>
-        <div class="job-body${idx === 0 ? " open" : ""}" id="${id}"><div>
-          <ul class="bullets">${j.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
-          ${j.repo ? `<a class="repo-link" href="${j.repo}" target="_blank" rel="noopener">View the RAG bot code ↗</a>` : ""}
-        </div></div>
-      </article>`;
-    tl.appendChild(li);
-  });
   tl.addEventListener("click", (e) => {
     const btn = e.target.closest(".job-toggle");
     if (!btn) return;
@@ -102,34 +64,7 @@
   });
 
   /* ---------- Projects ---------- */
-  const grid = $("#projectGrid");
-  C.projects.forEach((p, idx) => {
-    const card = el("article", "project reveal" + (p.featured ? " featured" : ""));
-    card.dataset.cats = p.cats.join(" ");
-    card.innerHTML = `
-      <div class="project-head">
-        <div>
-          <span class="badge">${esc(p.badge)}</span>
-          <h3>${esc(p.title)}</h3>
-          <div class="project-meta">${esc(p.dates)} · ${esc(p.kind)}</div>
-        </div>
-        <div class="project-stat"><b class="grad">${esc(p.stat.value)}</b><span>${esc(p.stat.label)}</span></div>
-      </div>
-      <p class="project-blurb">${esc(p.blurb)}</p>
-      <ul class="bullets">${p.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
-      <div class="project-foot">
-        <ul class="tags">${p.stack.map((t) => `<li class="tag">${esc(t)}</li>`).join("")}</ul>
-        ${p.repo ? `<a class="repo-link" href="${p.repo}" target="_blank" rel="noopener">Code ↗</a>` : `<span class="repo-note">${esc(p.repoNote || "")}</span>`}
-      </div>`;
-    grid.appendChild(card);
-  });
   const filters = $("#filters");
-  C.filters.forEach(([key, label], i) => {
-    const b = el("button", "filter", esc(label));
-    b.dataset.key = key;
-    b.setAttribute("aria-pressed", i === 0);
-    filters.appendChild(b);
-  });
   filters.addEventListener("click", (e) => {
     const b = e.target.closest(".filter");
     if (!b) return;
@@ -147,27 +82,6 @@
   /* ---------- Hackathon spotlight ---------- */
   const HK = C.hackathon;
   if (HK) {
-    $("#hkMeta").textContent = `${HK.event} · ${HK.date} · ${HK.place}`;
-    $("#hkIntro").textContent = HK.intro;
-    $("#hkProblem").textContent = `\u201C${HK.problem}\u201D`;
-    $("#hkSponsors").textContent = HK.sponsors;
-    $("#hkRepo").href = HK.repo;
-    $("#hkStats").innerHTML = HK.stats.map((s) => `
-      <div class="hk-stat reveal"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("");
-    const figure = (p, i, cls) => `
-      <figure class="hk-photo ${cls} reveal">
-        <button class="hk-zoom" data-i="${i}" aria-label="Enlarge photo: ${esc(p.caption)}" style="aspect-ratio: ${p.w} / ${p.h}">
-          <img src="${p.src}" width="${p.w}" height="${p.h}" alt="${esc(p.alt)}" loading="lazy" decoding="async" />
-        </button>
-        <figcaption class="mono">${esc(p.caption)}</figcaption>
-      </figure>`;
-    $("#hkGallery").innerHTML = HK.photos.map((p, i) => {
-      if (p.slot === "result") {
-        return `<div class="hk-result">${figure(p, i, "hk-photo-result")}
-          <div class="hk-result-text reveal"><span class="hk-quote-label mono">The result</span><p>${esc(HK.result || "")}</p></div></div>`;
-      }
-      return figure(p, i, i === 0 ? "hk-photo-hero" : "hk-photo-wide");
-    }).join("");
     // Skeleton: shimmer in each frame until its photo has loaded (or failed), then fade the photo in
     document.querySelectorAll("#hkGallery .hk-zoom").forEach((frame) => {
       const img = frame.querySelector("img");
@@ -177,10 +91,6 @@
       img.addEventListener("load", done, { once: true });
       img.addEventListener("error", done, { once: true });
     });
-    $("#hkSteps").innerHTML = HK.steps.map((s, i) => `
-      <li class="reveal"><span class="hk-num mono">${String(i + 1).padStart(2, "0")}</span>
-        <div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div></li>`).join("");
-
     // Lightbox: click a photo to see it full size
     const lb = $("#lightbox"), lbImg = $("#lbImg"), lbCap = $("#lbCap");
     $("#hackathon").addEventListener("click", (e) => {
@@ -192,36 +102,6 @@
     });
     $("#lbClose").addEventListener("click", () => lb.close());
     lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
-  }
-
-  /* ---------- Skills / education ---------- */
-  $("#skillsGrid").innerHTML = C.skills.map(([g, items]) => `
-    <div class="skill-group reveal"><h3>${esc(g)}</h3>
-      <ul class="chips">${items.map((s) => `<li class="chip">${esc(s)}</li>`).join("")}</ul></div>`).join("");
-  const medal = `<svg class="medal" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8l-2.5 6h-3z"/><circle cx="12" cy="15" r="6"/><path d="M10.5 13.2l1.5-1v5.6"/></svg>`;
-  const cred = (x, icon = "") => `<li class="reveal"><div><b>${icon}${esc(x.title)}</b><span>${esc(x.org)}</span></div><time>${esc(x.dates)}</time></li>`;
-  $("#eduList").innerHTML = C.education.map((e) => cred(e)).join("");
-  $("#awardList").innerHTML = C.awards.map((a) => cred(a, medal)).join("");
-
-  /* ---------- Volunteering ---------- */
-  const VOL_ICONS = {
-    flag: '<path d="M6 21V4"/><path d="M6 4h11l-2.5 4.5L17 13H6"/>',
-    paw: '<circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="6" r="1.8"/><circle cx="15.5" cy="7" r="1.8"/><circle cx="18.5" cy="11" r="1.8"/><path d="M8.5 17.5c0-3 2-5.5 4.5-5.5s4.5 2.5 4.5 5c0 2-1.5 3-3 2.6-1-.3-1.6-.4-2.4 0-1.6.6-3.6 0-3.6-2.1z"/>',
-    heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
-  };
-  if (C.volunteer) {
-    $("#volIntro").textContent = C.volunteerIntro || "";
-    $("#volGrid").innerHTML = C.volunteer.map((v) => `
-      <article class="vol-card reveal">
-        <div class="vol-top">
-          <span class="vol-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${VOL_ICONS[v.icon] || ""}</svg></span>
-          <span class="vol-dates mono">${esc(v.dates)}</span>
-        </div>
-        <div class="vol-stat"><b>${esc(v.stat.value)}</b><span>${esc(v.stat.label)}</span></div>
-        <h3>${esc(v.title)}</h3>
-        <p class="vol-org">${esc(v.org)} · ${esc(v.place)}</p>
-        <p class="vol-text">${esc(v.text)}</p>
-      </article>`).join("");
   }
 
   /* ---------- Reveal on scroll ---------- */
@@ -274,14 +154,22 @@
       if (en.isIntersecting) links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
-  ["about", "experience", "projects", "hackathon", "skills", "contact"].forEach((id) => secIO.observe(document.getElementById(id)));
+  links.forEach((a) => secIO.observe(document.querySelector(a.getAttribute("href"))));
 
   /* ---------- Theme toggle ---------- */
-  $("#themeToggle").addEventListener("click", () => {
+  // The label names what a press will do, so screen readers also learn which theme is on now
+  const toggle = $("#themeToggle");
+  const labelToggle = () => {
+    const label = (document.documentElement.dataset.theme || "dark") === "light" ? "Switch to dark theme" : "Switch to light theme";
+    toggle.setAttribute("aria-label", label); toggle.title = label;
+  };
+  labelToggle();
+  toggle.addEventListener("click", () => {
     const cur = document.documentElement.dataset.theme || "dark";
     const next = cur === "light" ? "dark" : "light";
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem("theme", next); } catch (e) {}
+    labelToggle();
   });
 
   /* ---------- No orphans ----------
@@ -495,7 +383,7 @@
   const mask = $("#introMask");
   if (document.documentElement.classList.contains("intro")) {
     const ic = $("#introCanvas"), ix = ic.getContext("2d");
-    const T = { chaos: 0.9, line: 0.7, open: 1.3 };
+    const T = { chaos: 0.6, line: 0.5, open: 1.0 }; // seconds: about 2 in all
     const iw = mask.clientWidth, ih = mask.clientHeight;
     ic.width = iw * dpr; ic.height = ih * dpr; ix.scale(dpr, dpr);
     const hot = css("--spark"), cool = css("--mark");
