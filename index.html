@@ -7,10 +7,17 @@
   <meta name="description" content="Dawson Conlon: data scientist and analyst building pipelines, databases and AI tools. MDSA student at the University of Calgary, available May 2027." />
   <meta property="og:title" content="Dawson Conlon · Data Portfolio" />
   <meta property="og:description" content="Pipelines, databases and AI tools that decision-makers trust." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dawsonconlon.github.io/" />
+  <meta property="og:image" content="https://dawsonconlon.github.io/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Dawson Conlon, data portfolio: a sunset-coloured scatter plot behind the name" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://dawsonconlon.github.io/" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
   <script>
     try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -35,10 +42,12 @@
         <li><a href="#projects">Projects</a></li>
         <li><a href="#hackathon">Hackathon</a></li>
         <li><a href="#skills">Skills</a></li>
+        <li><a href="#volunteering">Volunteering</a></li>
+        <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme">
+    <button class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch to light theme">
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     </button>
@@ -49,17 +58,17 @@
     <section class="hero" id="top">
       <canvas id="heroCanvas" aria-hidden="true"></canvas>
       <div class="hero-inner wrap">
-        <p class="status"><span class="pulse"></span><span id="status"></span></p>
+        <p class="status"><span class="pulse"></span><span id="status">Available May 2027 · full-time or 4-month work term</span></p>
         <h1 class="hero-name">Dawson<br /><span class="grad">Conlon</span></h1>
-        <p class="hero-role mono"><span class="prompt">&gt;</span> <span id="roleText"></span><span class="caret">_</span></p>
-        <p class="hero-pitch" id="pitch"></p>
+        <p class="hero-role mono"><span class="prompt">&gt;</span> <span id="roleText">Data Scientist · Data Analyst · Data Engineer · AI Engineer</span><span class="caret">_</span></p>
+        <p class="hero-pitch" id="pitch">I find the business pain point hiding in the data, then build the fix: pipelines, databases and AI tools that decision-makers trust.</p>
         <div class="cta">
           <a class="btn primary" href="#projects">View projects</a>
-          <a class="btn" id="resumeBtn" href="#" download>Download résumé</a>
-          <a class="icon-btn" id="ghBtn" href="#" target="_blank" rel="noopener" aria-label="GitHub">
+          <a class="btn" id="resumeBtn" href="assets/Dawson-Conlon-Resume.pdf" download>Download résumé</a>
+          <a class="icon-btn" id="ghBtn" href="https://github.com/DawsonConlon" target="_blank" rel="noopener" aria-label="GitHub">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.3 18.3 4.6 18.3 4.6c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
           </a>
-          <a class="icon-btn" id="liBtn" href="#" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <a class="icon-btn" id="liBtn" href="https://www.linkedin.com/in/dawson-conlon-268165345/" target="_blank" rel="noopener" aria-label="LinkedIn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.1c.5-1 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6v5.4h-4v-4.8c0-1.1 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5v4.9h-4z"/></svg>
           </a>
         </div>
@@ -75,7 +84,38 @@
     <section class="impact" id="impact" aria-label="Impact in numbers">
       <div class="wrap">
         <p class="eyebrow mono">// impact, by the numbers</p>
-        <div class="metrics" id="metrics"></div>
+        <div class="metrics" id="metrics">
+          <div class="metric reveal">
+            <div class="metric-value grad" data-target="1694" data-dec="0" data-pre="" data-suf="">1,694</div>
+            <p class="metric-label">embedded chunks powering a RAG chatbot</p>
+            <span class="metric-src">Biktrix</span>
+          </div>
+          <div class="metric reveal">
+            <div class="metric-value grad" data-target="3004527" data-dec="0" data-pre="" data-suf="">3,004,527</div>
+            <p class="metric-label">row MySQL database of 2025 911 calls from 4 cities</p>
+            <span class="metric-src">MDSA DATA 604</span>
+          </div>
+          <div class="metric reveal">
+            <div class="metric-value grad" data-target="1087" data-dec="0" data-pre="" data-suf="">1,087</div>
+            <p class="metric-label">support tickets closed (23.57% of company volume)</p>
+            <span class="metric-src">Biktrix</span>
+          </div>
+          <div class="metric reveal">
+            <div class="metric-value grad" data-target="4.84" data-dec="2" data-pre="" data-suf="/5">4.84/5</div>
+            <p class="metric-label">customer satisfaction rating</p>
+            <span class="metric-src">Biktrix</span>
+          </div>
+          <div class="metric reveal">
+            <div class="metric-value grad" data-target="25" data-dec="0" data-pre="~" data-suf="%">~25%</div>
+            <p class="metric-label">cheaper carrier, confirmed with a tracking database</p>
+            <span class="metric-src">Biktrix</span>
+          </div>
+          <div class="metric reveal">
+            <div class="metric-value grad" data-target="16600" data-dec="0" data-pre="$" data-suf="/yr">$16,600/yr</div>
+            <p class="metric-label">remediation plan vs. capital upgrades</p>
+            <span class="metric-src">City of Saskatoon</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -85,9 +125,17 @@
         <div>
           <p class="eyebrow mono">// about</p>
           <h2>About <span class="grad">me</span></h2>
-          <div id="aboutText" class="lead"></div>
+          <div id="aboutText" class="lead">
+            <p>I'm a first-generation university student who started out in biotechnology. My plan was to work in cancer research and become a professor, until I took my first computer science class and fell in love with the field.</p>
+            <p>I realized that data science builds on what I was already learning: hypothesis testing and the empirical method carry straight over from the lab to data. That pushed me toward a career in data and AI, and it's what brought me to the Master of Data Science and Analytics program at the University of Calgary.</p>
         </div>
-        <dl class="facts reveal" id="facts"></dl>
+        </div>
+        <dl class="facts reveal" id="facts">
+          <div><dt>Based in</dt><dd>Calgary, AB · Saskatoon roots</dd></div>
+          <div><dt>Studying</dt><dd>MDSA, University of Calgary (Sep 2026 - Sep 2027)</dd></div>
+          <div><dt>Available</dt><dd>May 2027</dd></div>
+          <div><dt>Work authorization</dt><dd>Permanent Resident of Canada</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -96,7 +144,59 @@
       <div class="wrap">
         <p class="eyebrow mono">// experience</p>
         <h2>Where I've&nbsp;<span class="grad">worked</span></h2>
-        <ol class="timeline" id="timeline"></ol>
+        <ol class="timeline" id="timeline">
+          <li class="job reveal">
+            <article class="job-card">
+              <div class="job-top">
+                <div><h3>CX Team – Internship</h3><div class="job-org">Biktrix Electronic Bicycles · Saskatoon, SK</div></div>
+                <span class="job-dates">Mar 2026 - Sep 2026</span>
+              </div>
+              <p class="job-headline">Spotted a pain point, pitched a RAG chatbot to the CEO, then built it.</p>
+              <ul class="tags"><li class="tag">RAG</li><li class="tag">n8n</li><li class="tag">ETL</li><li class="tag">Qdrant</li><li class="tag">OpenAI embeddings</li><li class="tag">Supply chain</li><li class="tag">CX analytics</li></ul>
+              <button class="job-toggle" aria-expanded="true" aria-controls="job-body-0">
+                <span class="chev">▸</span> <span class="lbl">Hide details</span>
+              </button>
+              <div class="job-body open" id="job-body-0"><div>
+                <ul class="bullets"><li>Identified a business pain point where simple tickets could be resolved using an underutilized internal database and presented a proposal to key stakeholders (CEO, managers), securing approval</li><li>Built an ETL pipeline ingesting 261 support guides into 1,694 embedded chunks to power a RAG chatbot, giving internal sales and technical support teams one-click access to troubleshooting guides across all 9 Ebike models</li><li>When a new carrier caused an increase in shipping damage tickets, built a tracking database to monitor carrier performance, confirming the low-cost carrier was about 25% cheaper despite the damage rate, informing an evidence-based supply-chain decision</li><li>Redesigned customer support ticket categories (fault type, component, resolution type) to enable richer data collection and identified trends in product failures, enabling effective trend reporting</li><li>Managed 2,114 customer messages and closed 1,087 support tickets (23.57% of total company ticket volume) in an environment handling 470+ tickets weekly, maintaining a 4.84/5 customer satisfaction rating and a two-day average resolution time</li></ul>
+                <a class="repo-link" href="https://github.com/DawsonConlon/biktrix-support-bot" target="_blank" rel="noopener">View the RAG bot code ↗</a>
+              </div></div>
+            </article>
+          </li>
+          <li class="job reveal">
+            <article class="job-card">
+              <div class="job-top">
+                <div><h3>Data Scientist – Internship</h3><div class="job-org">University of Saskatchewan · Saskatoon, SK</div></div>
+                <span class="job-dates">Apr 2025 - Dec 2025</span>
+              </div>
+              <p class="job-headline">Turned a messy 20-table research database into statistically sound findings.</p>
+              <ul class="tags"><li class="tag">R / RStudio</li><li class="tag">Data cleaning</li><li class="tag">Statistics</li><li class="tag">Deep learning</li><li class="tag">HPC</li><li class="tag">Access/Excel</li></ul>
+              <button class="job-toggle" aria-expanded="false" aria-controls="job-body-1">
+                <span class="chev">▸</span> <span class="lbl">Show details</span>
+              </button>
+              <div class="job-body" id="job-body-1"><div>
+                <ul class="bullets"><li>Developed the foundations of a deep learning model that took over 3 million DNA reads and mapped them to a reference genome to create a fully annotated large DNA database</li><li>Migrated and cleaned a 3-year, 20-table Microsoft Access/Excel database (4,417 reproductive records across 240 subjects), identifying and resolving approximately 418 data-quality issues</li><li>Built an RStudio statistical pipeline applying descriptive statistics, linear regression, and Welch's t-tests to quantify reproductive intervals (mean 22 days, SD ±11) and developmental timing across 9 life stages</li><li>Identified a statistically significant impact of a controlled 5°C environmental change on reproductive timing, a 5-day increase in lay interval, a 3-day increase in hatch time, and significant differences in 6 of 9 developmental stages</li></ul>
+                
+              </div></div>
+            </article>
+          </li>
+          <li class="job reveal">
+            <article class="job-card">
+              <div class="job-top">
+                <div><h3>Data Analyst Intern</h3><div class="job-org">City of Saskatoon Wastewater Treatment Plant · Saskatoon, SK</div></div>
+                <span class="job-dates">Apr 2022 - Jun 2022</span>
+              </div>
+              <p class="job-headline">Diagnosed a plant-wide process failure from 360+ field data points.</p>
+              <ul class="tags"><li class="tag">Excel</li><li class="tag">Python</li><li class="tag">Field study</li><li class="tag">Root-cause analysis</li><li class="tag">Environmental</li></ul>
+              <button class="job-toggle" aria-expanded="false" aria-controls="job-body-2">
+                <span class="chev">▸</span> <span class="lbl">Show details</span>
+              </button>
+              <div class="job-body" id="job-body-2"><div>
+                <ul class="bullets"><li>Executed an oxidation-reduction potential (ORP) field study across 18 bioreactors at a treatment plant serving 273,000 residents, collecting and analyzing 360+ data points in Excel to assess nitrification efficiency</li><li>Diagnosed a plant-wide process failure by identifying that ORP never exceeded 62 mV against the required +100 to +350 mV range, providing definitive evidence of 0% nitrification efficiency across all monitored bioreactors</li><li>Conducted Gram stain, spore stain, and wet-mount microscopy across 3 bioreactor zones to identify Microthrix parvicella as the root cause of failing dormant nitrifying bacteria, directly informing a targeted remediation strategy</li><li>Proposed a biostimulator-based remediation plan projected at $16,600/year, presenting plant stakeholders with a lower-cost alternative to capital infrastructure upgrades</li><li>Authored initial Python logic to classify real-time ORP readings into 6 biochemical process states, laying the groundwork for an automated control-room monitoring system</li></ul>
+                
+              </div></div>
+            </article>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -105,8 +205,160 @@
       <div class="wrap">
         <p class="eyebrow mono">// projects</p>
         <h2>Things I've&nbsp;<span class="grad">built</span></h2>
-        <div class="filters" id="filters" role="toolbar" aria-label="Filter projects"></div>
-        <div class="project-grid" id="projectGrid"></div>
+        <div class="filters" id="filters" role="toolbar" aria-label="Filter projects">
+          <button class="filter" data-key="all" aria-pressed="true">All</button>
+          <button class="filter" data-key="ml" aria-pressed="false">AI &amp; ML</button>
+          <button class="filter" data-key="sql" aria-pressed="false">SQL &amp; Data Eng</button>
+          <button class="filter" data-key="analytics" aria-pressed="false">Analytics &amp; Stats</button>
+          <button class="filter" data-key="health" aria-pressed="false">Health &amp; Bio</button>
+          <button class="filter" data-key="ag" aria-pressed="false">AgTech</button>
+        </div>
+        <div class="project-grid" id="projectGrid">
+          <article class="project reveal featured" data-cats="ml ag">
+            <div class="project-head">
+              <div>
+                <span class="badge">2nd Place · USASK AgTech Hackathon</span>
+                <h3>SpraySmart</h3>
+                <div class="project-meta">Mar 2026 · Team project</div>
+              </div>
+              <div class="project-stat"><b class="grad">720</b><span>hours of weather data</span></div>
+            </div>
+            <p class="project-blurb">Tells farmers when weather conditions are right to spray herbicide.</p>
+            <ul class="bullets"><li>Placed 2nd at the March 2026 University of Saskatchewan Agriculture Technology Hackathon with a team-built tool that tells farmers when weather conditions are right to spray herbicide</li><li>Interviewed University of Saskatchewan agriculture professors to pinpoint a pain point farmers face, deciding when to spray herbicide based on intuition, then built a 7-day dashboard rating 7 weather measurements as green, yellow or red spray recommendations with plain-language reasons</li><li>Trained a decision tree classifier on 720 hours of Environment Canada weather data and designed a farmer-feedback loop that turns every spray into a labelled training example</li></ul>
+            <div class="project-foot">
+              <ul class="tags"><li class="tag">Python</li><li class="tag">scikit-learn</li><li class="tag">pandas</li><li class="tag">Open-Meteo API</li><li class="tag">Docker</li></ul>
+              <a class="repo-link" href="https://github.com/DawsonConlon/spraymart" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+          </article>
+          <article class="project reveal featured" data-cats="analytics health">
+            <div class="project-head">
+              <div>
+                <span class="badge">Pending publication · Journal of Invertebrate Zoology</span>
+                <h3>Animal Husbandry Analysis</h3>
+                <div class="project-meta">Apr 2025 - Dec 2025 · Research for Dr. Nicole Webster, University of Saskatchewan</div>
+              </div>
+              <div class="project-stat"><b class="grad">4,417</b><span>records across 240 subjects</span></div>
+            </div>
+            <p class="project-blurb">Three years of lab husbandry records for the slipper snail Crepidula atrasolea, turned into evidence of how a 5°C temperature change shifted reproduction and development.</p>
+            <ul class="bullets"><li>Migrated and cleaned a 3-year, 20-table Microsoft Access/Excel database (4,417 reproductive records across 240 subjects), identifying and resolving approximately 418 data-quality issues</li><li>Built an RStudio statistical pipeline applying descriptive statistics, linear regression, and Welch's t-tests to quantify reproductive intervals (mean 22 days, SD ±11) and developmental timing across 9 life stages</li><li>Identified a statistically significant impact of a controlled 5°C environmental change on reproductive timing, a 5-day increase in lay interval, a 3-day increase in hatch time, and significant differences in 6 of 9 developmental stages</li></ul>
+            <div class="project-foot">
+              <ul class="tags"><li class="tag">R</li><li class="tag">RStudio</li><li class="tag">dplyr</li><li class="tag">ggplot2</li><li class="tag">broom</li><li class="tag">Microsoft Access</li><li class="tag">Excel</li></ul>
+              <span class="repo-note">Private research repo</span>
+            </div>
+          </article>
+          <article class="project reveal" data-cats="sql analytics">
+            <div class="project-head">
+              <div>
+                <span class="badge">MDSA Group Project · DATA 604</span>
+                <h3>First Responder Efficiency: Relational Database and Analysis</h3>
+                <div class="project-meta">Nov 2026 - Dec 2026 · Team of 4 · I owned the Waterloo data</div>
+              </div>
+              <div class="project-stat"><b class="grad">3,004,527</b><span>911 calls across 4 cities</span></div>
+            </div>
+            <p class="project-blurb">Our goal was to measure how long first responders take to arrive (dispatch to arrival) in New York City, San Francisco, Seattle and Waterloo, and to test two common beliefs against a full year of 2025 911 data: that winter is slower, and that bigger cities respond more slowly.</p>
+            <ul class="bullets"><li>Built a 3,004,527-row relational database from four cities' open data, reduced from more than 25 million raw records, standardizing each city to a shared 7-column schema and stacking MySQL tables with UNION ALL in Databricks, verified by a row-count check (team of 4)</li><li>Cleaned Waterloo Regional Police's 292,876-row 2025 occurrence dataset to 106,016 valid calls in pandas, removing missing and negative travel times and splitting combined coordinates into latitude and longitude columns</li><li>Answered 5 research questions with SQL queries, disproving the winter hypothesis: all 4 cities responded faster in winter than in summer, with the biggest difference in Seattle, where summer calls averaged 108.1 min against 96.7 min in winter (about 11 min slower), and 3 of 4 cities also had more calls per day in summer</li><li>Disproved the city-size hypothesis: population predicted call volume but not speed, as San Francisco, the second-largest city, was fastest at 7.0 min against a 40.2 min overall average, while New York (about 10× San Francisco's population) was not the slowest</li><li>Found response times strongly right-skewed in every city, with a 16-day Seattle record pointing to data-entry problems, and concluded that local factors such as staffing, geography and record-keeping matter more than season or size</li></ul>
+            <div class="project-foot">
+              <ul class="tags"><li class="tag">Python</li><li class="tag">pandas</li><li class="tag">MySQL</li><li class="tag">Databricks</li><li class="tag">SQL</li><li class="tag">seaborn</li><li class="tag">matplotlib</li></ul>
+              <a class="repo-link" href="https://github.com/DawsonConlon/First-responder-response-time-relational-database-and-analysis" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+          </article>
+          <article class="project reveal" data-cats="analytics">
+            <div class="project-head">
+              <div>
+                <span class="badge">MDSA Group Project · DATA 603</span>
+                <h3>NYC Emergency Response Time Modelling</h3>
+                <div class="project-meta">Dec 2026 · Team of 4</div>
+              </div>
+              <div class="project-stat"><b class="grad">1,000</b><span>2025 NYPD 911 calls modelled</span></div>
+            </div>
+            <p class="project-blurb">Our goal was to find out whether a statistically significant regression model could predict how long NYPD units take to reach a 911 call in New York City (dispatch to arrival), which factors matter most, and how much of the variation in response time those factors can explain, using 1,000 calls from 2025.</p>
+            <ul class="bullets"><li>Built a multiple linear regression model in R of 2025 NYPD 911 response times from NYC Open Data (the dispatchers' ICAD system), narrowing 20 source columns to 5 predictors: call type, latitude, longitude, dispatch delay and time of day (team of 4)</li><li>Moved from an additive model through a quadratic dispatch-delay term, interaction terms and best-subset selection (olsrr), dropping call type after the higher-order term made all 7 categories non-significant</li><li>Raised adjusted R² from 0.093 to 0.153 and reduced residual standard error from 4,086 seconds to 58.16 seconds with a Box-Cox transformation (λ = 0.17), which also fixed non-constant error variance (Breusch-Pagan p from ≈ 0 to 0.459)</li><li>Checked model health with Shapiro-Wilk, Cook's distance (no points above 1), leverage (26 points above the 3p/n cut-off of 0.036) and VIF, keeping polynomial and interaction terms despite high VIFs</li><li>Concluded that the data, not the method, limited the model, recommending call priority as a key missing variable and proposing banded response times (under 5, 5 to 10, 10 to 15 min) with logistic regression as future work</li></ul>
+            <div class="project-foot">
+              <ul class="tags"><li class="tag">R</li><li class="tag">olsrr</li><li class="tag">MASS</li><li class="tag">lmtest</li><li class="tag">mctest</li><li class="tag">ggplot2</li><li class="tag">R Markdown</li></ul>
+              <a class="repo-link" href="https://github.com/DawsonConlon/NYC-Emergency-Response-Time-Modelling-in-R" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+          </article>
+          <article class="project reveal" data-cats="analytics ml">
+            <div class="project-head">
+              <div>
+                <span class="badge">MDSA Course Project</span>
+                <h3>E-Commerce Analytics</h3>
+                <div class="project-meta">Sep 2026 - Dec 2026 · With a partner</div>
+              </div>
+              <div class="project-stat"><b class="grad">138,116</b><span>orders analyzed</span></div>
+            </div>
+            <p class="project-blurb">Shipping cost prediction and customer segment analysis.</p>
+            <ul class="bullets"><li>Integrated 4 relational tables into a 397,569-line dataset (138,116 orders) and found through linear regression that shipping cost was an exact function of financial fields (R² = 1.0), showing a formula, not a model, was needed</li><li>Ran ANOVA across customer tiers, finding VIP customers had no higher lifetime value (p = 0.317) but paid significantly less for shipping and rated products higher, informing loyalty-perk decisions</li></ul>
+            <div class="project-foot">
+              <ul class="tags"><li class="tag">Python</li><li class="tag">scikit-learn</li><li class="tag">R</li><li class="tag">ANOVA</li></ul>
+              <a class="repo-link" href="https://github.com/DawsonConlon/ecommerce-analytics" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+          </article>
+          <article class="project reveal" data-cats="analytics health sql">
+            <div class="project-head">
+              <div>
+                <span class="badge">Build Challenge</span>
+                <h3>BDM Inventory Intelligence</h3>
+                <div class="project-meta">Nov 2026 · Deployed app</div>
+              </div>
+              <div class="project-stat"><b class="grad">25</b><span>drug–site combinations monitored</span></div>
+            </div>
+            <p class="project-blurb">Decision support for pharmacy reorders, ranked by patient-care risk.</p>
+            <ul class="bullets"><li>Built and deployed a Streamlit/SQLite decision-support app flagging drugs with 7 or fewer days of supply across 25 drug–site combinations, cross-referenced against active Health Canada shortage data</li><li>Derived consumption metrics from procurement history and added cascading region-to-site filters so pharmacy staff can prioritize reorders by patient-care risk</li></ul>
+            <div class="project-foot">
+              <ul class="tags"><li class="tag">Python</li><li class="tag">Streamlit</li><li class="tag">SQLite</li><li class="tag">Streamlit Cloud</li></ul>
+              <a class="repo-link" href="https://github.com/DawsonConlon/bdm-inventory-intelligence" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+          </article>
+          <article class="project reveal" data-cats="analytics ml">
+            <div class="project-head">
+              <div>
+                <span class="badge">MDSA Assignment · DATA 603</span>
+                <h3>Multiple Regression &amp; Model Selection</h3>
+                <div class="project-meta">Nov 2026 · 3 case studies</div>
+              </div>
+              <div class="project-stat"><b class="grad">96.47%</b><span>variation explained (from 88.69%)</span></div>
+            </div>
+            <p class="project-blurb">Regression modelling across manufacturing, education finance and energy.</p>
+            <ul class="bullets"><li>Built and compared multiple linear regression models in R across 3 domains (manufacturing, higher-education finance, energy engineering), selecting final models with global F-tests, t-tests, partial F-tests, adjusted R² and residual standard error</li><li>Raised the explained variation in a plant's monthly water usage (250 months) from 88.69% to 96.47% by testing interaction effects with 3D plots and backward elimination, cutting average prediction error from 1.766 to 0.9866 gal/min</li><li>Modelled heat rate for 67 gas turbines, dropping a non-significant predictor confirmed by partial F-test (p = 0.9905) and keeping two airflow interactions to explain 93.7% of the variation (residual SE 401.35 kJ/kWh)</li></ul>
+            <div class="project-foot">
+              <ul class="tags"><li class="tag">R</li><li class="tag">olsrr</li><li class="tag">ggplot2</li><li class="tag">plotly</li><li class="tag">R Markdown</li></ul>
+              <a class="repo-link" href="https://github.com/DawsonConlon/multiple-regression-model-selection" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+          </article>
+          <article class="project reveal" data-cats="analytics">
+            <div class="project-head">
+              <div>
+                <span class="badge">MDSA Assignment · DATA 603</span>
+                <h3>Interaction Models &amp; Variable Selection in R</h3>
+                <div class="project-meta">Nov 2026 · 4 datasets</div>
+              </div>
+              <div class="project-stat"><b class="grad">0.9789</b><span>adjusted R² for road-contract bids</span></div>
+            </div>
+            <p class="project-blurb">Interaction models and automated variable selection across engineering, health and public-contract data.</p>
+            <ul class="bullets"><li>Built multiple linear regression models with dummy variables and interaction terms in R across 4 datasets, selecting predictors with stepwise, forward, backward and best-subset selection (olsrr) and confirming terms with partial F-tests</li><li>Modelled the lowest bid on 279 Florida road construction contracts, including whether a contract was fixed (rigged) or competitive, reaching adjusted R² of 0.9789 with a stepwise interaction model that cut residual error from 279,651 to 264,809 dollars</li><li>Raised explained variation in tire tread wear from 88.4% to 96.0% by adding a tire type × speed interaction confirmed by partial F-test (F = 259.52, p &lt; 0.001)</li></ul>
+            <div class="project-foot">
+              <ul class="tags"><li class="tag">R</li><li class="tag">olsrr</li><li class="tag">ggplot2</li><li class="tag">mosaic</li><li class="tag">R Markdown</li></ul>
+              <a class="repo-link" href="https://github.com/DawsonConlon/Interaction-Models-and-Variable-Selection-in-R" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+          </article>
+          <article class="project reveal" data-cats="analytics health ml">
+            <div class="project-head">
+              <div>
+                <span class="badge">MDSA Assignment · DATA 603</span>
+                <h3>Regression Diagnostics &amp; Logistic Regression in R</h3>
+                <div class="project-meta">Dec 2026 · 4 problems · health &amp; classification</div>
+              </div>
+              <div class="project-stat"><b class="grad">0.916</b><span>test-set AUC for heart disease</span></div>
+            </div>
+            <p class="project-blurb">Checking whether regression models meet their assumptions, then predicting coronary heart disease and Titanic survival with logistic regression.</p>
+            <ul class="bullets"><li>Built a logistic regression model in R predicting coronary heart disease for 3,142 men in the Western Collaborative Group Study, reaching a test-set AUC of 0.916 on a stratified 70/30 train/test split after dropping non-significant predictors</li><li>Validated linear regression assumptions with VIF, Breusch-Pagan, Shapiro-Wilk, residual plots, Cook's distance and leverage cut-offs, testing a Box-Cox transformation (λ = 0.75) and measuring how removing 2 high-leverage points changed the model</li><li>Modelled Titanic survival for 891 passengers with logistic regression, using likelihood-ratio tests to drop age (p = 0.46) and add a ticket class × sex interaction (p &lt; 0.001) that lowered AIC from 834.9 to 810.1 (AUC 0.833)</li></ul>
+            <div class="project-foot">
+              <ul class="tags"><li class="tag">R</li><li class="tag">glm</li><li class="tag">pROC</li><li class="tag">caTools</li><li class="tag">lmtest</li><li class="tag">car</li><li class="tag">MASS</li><li class="tag">R Markdown</li></ul>
+              <a class="repo-link" href="https://github.com/DawsonConlon/Regression-Diagnostics-and-Logistic-Regression-in-R" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+          </article>
+        </div>
         <p class="empty mono" id="emptyMsg" hidden>No projects in this category yet.</p>
       </div>
     </section>
@@ -117,22 +369,58 @@
         <p class="eyebrow mono">// hackathon</p>
         <div class="hk-head">
           <h2>2nd place out of <span class="grad">16 teams</span></h2>
-          <p class="hk-meta mono" id="hkMeta"></p>
+          <p class="hk-meta mono" id="hkMeta">USask Agriculture Technology Hackathon · March 15, 2026 · University of Saskatchewan, Saskatoon</p>
         </div>
-        <p class="hk-intro" id="hkIntro"></p>
-        <div class="hk-stats" id="hkStats"></div>
-        <div class="hk-gallery" id="hkGallery"></div>
+        <p class="hk-intro" id="hkIntro">The organizers' largest event yet: 60 students in 16 teams, each taking on a real challenge facing Saskatchewan agriculture, then pitching it to a panel of judges that afternoon. Our team built SpraySmart and placed 2nd.</p>
+        <div class="hk-stats" id="hkStats">
+          <div class="hk-stat reveal"><b>2nd</b><span>place overall</span></div>
+          <div class="hk-stat reveal"><b>16</b><span>competing teams</span></div>
+          <div class="hk-stat reveal"><b>60</b><span>student competitors</span></div>
+          <div class="hk-stat reveal"><b>7-day</b><span>spray forecast built</span></div>
+        </div>
+        <div class="hk-gallery" id="hkGallery">
+          <figure class="hk-photo hk-photo-hero reveal">
+            <button class="hk-zoom" data-i="0" aria-label="Enlarge photo: Pitching SpraySmart to the judges" style="aspect-ratio: 1182 / 665">
+              <img src="assets/hackathon/pitching.webp" width="1182" height="665" alt="Dawson presenting the SpraySmart pitch with a microphone beside a screen titled A Critical Decision Based on Intuition" loading="lazy" decoding="async" />
+            </button>
+            <figcaption class="mono">Pitching SpraySmart to the judges</figcaption>
+          </figure>
+          <figure class="hk-photo hk-photo-wide reveal">
+            <button class="hk-zoom" data-i="1" aria-label="Enlarge photo: SpraySmart dashboard: good to spray" style="aspect-ratio: 1600 / 1108">
+              <img src="assets/hackathon/dashboard-full.webp" width="1600" height="1108" alt="The full SpraySmart dashboard: a 7-day spray forecast for Saskatoon with 4 of 7 days good to spray, all seven weather checks green for Sunday, and an hourly wind chart" loading="lazy" decoding="async" />
+            </button>
+            <figcaption class="mono">SpraySmart dashboard: good to spray</figcaption>
+          </figure>
+          <div class="hk-result">
+          <figure class="hk-photo hk-photo-result reveal">
+            <button class="hk-zoom" data-i="2" aria-label="Enlarge photo: Results announced: 2nd place" style="aspect-ratio: 528 / 453">
+              <img src="assets/hackathon/team-2nd-place.webp" width="528" height="453" alt="The SpraySmart team standing beside the results screen after placing" loading="lazy" decoding="async" />
+            </button>
+            <figcaption class="mono">Results announced: 2nd place</figcaption>
+          </figure>
+            <div class="hk-result-text reveal"><span class="hk-quote-label mono">The result</span><p>SpraySmart placed 2nd out of 16 teams at the organizers' largest hackathon yet.</p></div>
+          </div>
+        </div>
         <div class="hk-story">
           <blockquote class="hk-quote reveal">
             <span class="hk-quote-label mono">The problem we pitched</span>
-            <p id="hkProblem"></p>
+            <p id="hkProblem">“No dedicated tool gives the farmer a simple go / no-go spray verdict 7 days ahead.”</p>
           </blockquote>
-          <ol class="hk-steps" id="hkSteps"></ol>
+          <ol class="hk-steps" id="hkSteps">
+            <li class="reveal"><span class="hk-num mono">01</span>
+              <div><h3>Found the problem</h3><p>We interviewed University of Saskatchewan agriculture professors to find a real pain point farmers face. The answer: farmers decide when to spray herbicide based on intuition, and a wrong call is costly. I saw an opportunity for AI to predict when they should spray.</p></div></li>
+            <li class="reveal"><span class="hk-num mono">02</span>
+              <div><h3>Built the tool</h3><p>A 7-day dashboard rating 7 weather measurements as green, yellow or red spray recommendations with plain-language reasons, plus a decision tree classifier trained on 720 hours of Environment Canada weather data.</p></div></li>
+            <li class="reveal"><span class="hk-num mono">03</span>
+              <div><h3>Designed it to learn</h3><p>A farmer-feedback loop turns every spray into a labelled training example, so the model gets better the more it's used.</p></div></li>
+            <li class="reveal"><span class="hk-num mono">04</span>
+              <div><h3>Pitched it</h3><p>Presented to a panel of farmers and engineers, and took 2nd place out of 16 teams.</p></div></li>
+        </ol>
         </div>
         <div class="hk-foot">
-          <p class="hk-sponsors" id="hkSponsors"></p>
+          <p class="hk-sponsors" id="hkSponsors">Supported by Innovation Saskatchewan, SaskTel, Opus USask, the USask Office of Sustainability and PrairiesCan.</p>
           <div class="cta">
-            <a class="btn primary" id="hkRepo" href="#" target="_blank" rel="noopener">See the SpraySmart code</a>
+            <a class="btn primary" id="hkRepo" href="https://github.com/DawsonConlon/spraymart" target="_blank" rel="noopener">See the SpraySmart code</a>
             <a class="btn" href="#projects">Back to projects</a>
           </div>
         </div>
@@ -150,7 +438,20 @@
       <div class="wrap">
         <p class="eyebrow mono">// toolkit</p>
         <h2>The <span class="grad">stack</span></h2>
-        <div class="skills" id="skillsGrid"></div>
+        <div class="skills" id="skillsGrid">
+          <div class="skill-group reveal"><h3>Programming &amp; Querying</h3>
+            <ul class="chips"><li class="chip">Python</li><li class="chip">R</li><li class="chip">SQL</li><li class="chip">Snowflake</li><li class="chip">Databricks</li><li class="chip">Bash</li></ul></div>
+          <div class="skill-group reveal"><h3>ML &amp; Statistics</h3>
+            <ul class="chips"><li class="chip">Scikit-learn</li><li class="chip">TensorFlow</li><li class="chip">Regression Analysis</li><li class="chip">Classification Modelling</li><li class="chip">Statistical Inference</li><li class="chip">Deep Learning</li></ul></div>
+          <div class="skill-group reveal"><h3>AI Implementation</h3>
+            <ul class="chips"><li class="chip">RAG</li><li class="chip">n8n</li><li class="chip">Claude</li><li class="chip">Claude Code</li><li class="chip">ChatGPT</li><li class="chip">Copilot</li></ul></div>
+          <div class="skill-group reveal"><h3>Visualization &amp; Reporting</h3>
+            <ul class="chips"><li class="chip">Excel</li><li class="chip">Power BI</li><li class="chip">Tableau</li><li class="chip">Seaborn</li><li class="chip">Matplotlib</li><li class="chip">ggplot</li></ul></div>
+          <div class="skill-group reveal"><h3>Cloud &amp; Tools</h3>
+            <ul class="chips"><li class="chip">Microsoft Azure</li><li class="chip">AWS</li><li class="chip">Git</li><li class="chip">Jupyter</li><li class="chip">Google Colab</li><li class="chip">HPC clusters</li><li class="chip">Streamlit</li></ul></div>
+          <div class="skill-group reveal"><h3>Domains</h3>
+            <ul class="chips"><li class="chip">Supply Chain &amp; Logistics</li><li class="chip">E-Commerce &amp; CX</li><li class="chip">Environmental</li><li class="chip">Bioinformatics</li><li class="chip">AgTech</li><li class="chip">Healthcare Inventory</li></ul></div>
+        </div>
       </div>
     </section>
 
@@ -159,8 +460,39 @@
       <div class="wrap">
         <p class="eyebrow mono">// volunteering</p>
         <h2>Giving <span class="grad">back</span></h2>
-        <p class="vol-intro" id="volIntro"></p>
-        <div class="vol-grid" id="volGrid"></div>
+        <p class="vol-intro" id="volIntro">Outside of data work, I've given my time across Lloydminster: coaching kids, caring for shelter animals and organizing support for families in need.</p>
+        <div class="vol-grid" id="volGrid">
+          <article class="vol-card reveal">
+            <div class="vol-top">
+              <span class="vol-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4"/><path d="M6 4h11l-2.5 4.5L17 13H6"/></svg></span>
+              <span class="vol-dates mono">May 2018 - May 2019</span>
+            </div>
+            <div class="vol-stat"><b>50+</b><span>students mentored</span></div>
+            <h3>Volunteer Flag Football Coach</h3>
+            <p class="vol-org">Winston Churchill Elementary School · Lloydminster, SK</p>
+            <p class="vol-text">Coached elementary school flag football for two seasons, mentoring over 50 students on teamwork and sportsmanship</p>
+          </article>
+          <article class="vol-card reveal">
+            <div class="vol-top">
+              <span class="vol-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="6" r="1.8"/><circle cx="15.5" cy="7" r="1.8"/><circle cx="18.5" cy="11" r="1.8"/><path d="M8.5 17.5c0-3 2-5.5 4.5-5.5s4.5 2.5 4.5 5c0 2-1.5 3-3 2.6-1-.3-1.6-.4-2.4 0-1.6.6-3.6 0-3.6-2.1z"/></svg></span>
+              <span class="vol-dates mono">Jan 2017 - Jan 2019</span>
+            </div>
+            <div class="vol-stat"><b>1,400+</b><span>animals cared for</span></div>
+            <h3>Volunteer Animal Caretaker</h3>
+            <p class="vol-org">SPCA · Lloydminster, AB</p>
+            <p class="vol-text">Provided walking, feeding and socialization care for over 1,400 animals to support animal welfare and adoption readiness</p>
+          </article>
+          <article class="vol-card reveal">
+            <div class="vol-top">
+              <span class="vol-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
+              <span class="vol-dates mono">Dec 2018</span>
+            </div>
+            <div class="vol-stat"><b>Hundreds</b><span>of women and children sheltered</span></div>
+            <h3>Volunteer, Food Drive</h3>
+            <p class="vol-org">Lloydminster Interval Home Society · Lloydminster, SK</p>
+            <p class="vol-text">Organized a food drive which supported an institute that provides shelter to hundreds of women and children fleeing family violence</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -169,11 +501,17 @@
       <div class="wrap edu-grid">
         <div>
           <p class="eyebrow mono">// education</p>
-          <ul class="cred-list" id="eduList"></ul>
+          <ul class="cred-list" id="eduList">
+            <li class="reveal"><div><b>Master of Data Science and Analytics</b><span>University of Calgary</span></div><time>Sep 2026 - Sep 2027</time></li>
+            <li class="reveal"><div><b>Bachelor of Science, Biology</b><span>University of Saskatchewan</span></div><time>Sep 2023 - Apr 2026</time></li>
+            <li class="reveal"><div><b>Diploma, Bioscience Technology</b><span>Saskatchewan Polytechnic</span></div><time>Sep 2020 - Jun 2022</time></li>
+        </ul>
         </div>
         <div>
           <p class="eyebrow mono">// awards</p>
-          <ul class="cred-list award" id="awardList"></ul>
+          <ul class="cred-list award" id="awardList">
+            <li class="reveal"><div><b><svg class="medal" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8l-2.5 6h-3z"/><circle cx="12" cy="15" r="6"/><path d="M10.5 13.2l1.5-1v5.6"/></svg>2nd Place, Agriculture Technology Hackathon</b><span>University of Saskatchewan · SpraySmart</span></div><time>Mar 2026</time></li>
+        </ul>
         </div>
       </div>
     </section>
@@ -182,18 +520,18 @@
     <section class="contact" id="contact">
       <div class="wrap">
         <p class="eyebrow mono">// contact</p>
-        <a class="mail" id="mailLink" href="#"></a>
+        <a class="mail" id="mailLink" href="mailto:conlondawson@gmail.com">conlondawson@gmail.com</a>
         <div class="cta center">
-          <a class="btn primary" id="liBtn2" href="#" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn" id="ghBtn2" href="#" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" id="resumeBtn2" href="#" download>Résumé (PDF)</a>
+          <a class="btn primary" id="liBtn2" href="https://www.linkedin.com/in/dawson-conlon-268165345/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" id="ghBtn2" href="https://github.com/DawsonConlon" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" id="resumeBtn2" href="assets/Dawson-Conlon-Resume.pdf" download>Résumé (PDF)</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer mono">
-    <span>© <span id="year"></span> Dawson Conlon</span>
+    <span>© <span id="year">2026</span> Dawson Conlon</span>
     <span>Built with HTML, CSS &amp; vanilla JS</span>
   </footer>
 

@@ -259,9 +259,9 @@ window.CONTENT = {
     ],
     // Shown in this order, one under the other. The "result" photo gets a short note beside it.
     photos: [
-      { src: "assets/hackathon/pitching.jpg", w: 1182, h: 665, alt: "Dawson presenting the SpraySmart pitch with a microphone beside a screen titled A Critical Decision Based on Intuition", caption: "Pitching SpraySmart to the judges" },
-      { src: "assets/hackathon/dashboard-full.jpg", w: 1600, h: 1108, alt: "The full SpraySmart dashboard: a 7-day spray forecast for Saskatoon with 4 of 7 days good to spray, all seven weather checks green for Sunday, and an hourly wind chart", caption: "SpraySmart dashboard: good to spray" },
-      { slot: "result", src: "assets/hackathon/team-2nd-place.jpg", w: 528, h: 453, alt: "The SpraySmart team standing beside the results screen after placing", caption: "Results announced: 2nd place" },
+      { src: "assets/hackathon/pitching.webp", w: 1182, h: 665, alt: "Dawson presenting the SpraySmart pitch with a microphone beside a screen titled A Critical Decision Based on Intuition", caption: "Pitching SpraySmart to the judges" },
+      { src: "assets/hackathon/dashboard-full.webp", w: 1600, h: 1108, alt: "The full SpraySmart dashboard: a 7-day spray forecast for Saskatoon with 4 of 7 days good to spray, all seven weather checks green for Sunday, and an hourly wind chart", caption: "SpraySmart dashboard: good to spray" },
+      { slot: "result", src: "assets/hackathon/team-2nd-place.webp", w: 528, h: 453, alt: "The SpraySmart team standing beside the results screen after placing", caption: "Results announced: 2nd place" },
     ],
     result: "SpraySmart placed 2nd out of 16 teams at the organizers' largest hackathon yet.",
     sponsors: "Supported by Innovation Saskatchewan, SaskTel, Opus USask, the USask Office of Sustainability and PrairiesCan.",
