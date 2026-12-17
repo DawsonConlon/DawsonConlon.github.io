@@ -2,7 +2,7 @@
    Layout: one centred 1160px column; hero, numbers band, timeline, project grid, toolkit, contact.
    Palette: a Japanese sunset set on a Swiss page. Quiet grounds carry almost everything (aubergine ink at
    dusk, washi paper by day); colour is saved for the sky and small accents. The sky fades like the
-   bokashi gradation of a woodblock print: eggplant, raspberry, persimmon, butter.
+   bokashi gradation of a woodblock print: pine green, eggplant, raspberry, persimmon, butter.
    Dusk (dark) is the default for everyone; the toggle switches to the same sunset on paper (light). */
 :root {
   --bg: #24122f;
@@ -19,9 +19,15 @@
   --mark: #fbe6c4;
   --grid: rgba(251, 241, 227, .1);
   --grad: linear-gradient(100deg, #f7d37b, #ff9f68 55%, #ff7d72);
-  --sky: linear-gradient(#2a1438 0%, #57205a 36%, #94295f 60%, #cb376b 80%, #ee7352 93%, #f8b56a 100%);
+  --sky:
+    radial-gradient(ellipse 62% 58% at 88% 12%, rgba(38, 148, 112, .62), transparent 72%),
+    radial-gradient(ellipse 48% 46% at 4% 30%, rgba(28, 118, 96, .5), transparent 72%),
+    linear-gradient(#10322f 0%, #262a44 17%, #54205a 40%, #94295f 62%, #cb376b 80%, #ee7352 93%, #f8b56a 100%);
+  --wash:
+    radial-gradient(ellipse 70% 700px at 100% 420px, rgba(34, 128, 98, .26), transparent 72%),
+    radial-gradient(ellipse 70% 700px at 0% 1520px, rgba(34, 128, 98, .22), transparent 72%);
   --sky-text: #fdeee2;
-  --afterglow: linear-gradient(#24122f, #57205a 55%, #a82d62);
+  --afterglow: radial-gradient(ellipse 60% 52% at 12% 54%, rgba(38, 148, 112, .4), transparent 72%), linear-gradient(transparent, #57205a 55%, #a82d62);
   --glow: 0 0 0 1px rgba(242, 122, 84, .28), 0 20px 50px -26px rgba(0, 0, 0, .8);
   --radius: 18px;
   --display: "Space Grotesk", system-ui, sans-serif;
@@ -34,8 +40,14 @@
   --text: #2b1636; --muted: #67506a; --accent: #bf2f50; --on-accent: #fffaf1; --accent-2: #7a2e63;
   --spark: #bf2f50; --mark: #7a2e63; --grid: rgba(122, 46, 99, .13);
   --grad: linear-gradient(100deg, #7a2e63, #bf2f50 55%, #c4471f);
-  --sky: linear-gradient(#faf1e4 0%, #fbe6bd 38%, #f8c795 64%, #f1a07f 84%, #e47f78 100%); --sky-text: #4b2c50;
-  --afterglow: linear-gradient(#faf1e4, #fbe0b4 55%, #f4b08a);
+  --sky:
+    radial-gradient(ellipse 62% 58% at 88% 12%, rgba(122, 178, 138, .55), transparent 72%),
+    radial-gradient(ellipse 48% 46% at 4% 30%, rgba(140, 188, 148, .42), transparent 72%),
+    linear-gradient(#e3ecd8 0%, #f6eac6 34%, #f8c795 64%, #f1a07f 84%, #e47f78 100%);
+  --wash:
+    radial-gradient(ellipse 70% 700px at 100% 420px, rgba(122, 178, 138, .3), transparent 72%),
+    radial-gradient(ellipse 70% 700px at 0% 1520px, rgba(122, 178, 138, .26), transparent 72%); --sky-text: #4b2c50;
+  --afterglow: radial-gradient(ellipse 60% 52% at 12% 54%, rgba(122, 178, 138, .4), transparent 72%), linear-gradient(transparent, #fbe0b4 55%, #f4b08a);
   --glow: 0 0 0 1px rgba(191, 47, 80, .2), 0 18px 44px -26px rgba(90, 30, 70, .45);
   color-scheme: light;
 }
@@ -49,7 +61,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: hidden; }
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--wash) 0 0 / 100% 2200px var(--bg); /* soft green mist, repeating down the page */
   color: var(--text);
   font: 400 17px/1.65 var(--body);
   -webkit-font-smoothing: antialiased;
