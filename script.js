@@ -321,8 +321,46 @@
     while (pts.length < n && guard++ < 5000) {
       const x = Math.random(), y = 0.72 - 0.4 * x + (Math.random() - 0.5) * 0.95;
       if (y < yMin || y > 0.97 || inZone(x * W, y * H)) continue;
-      pts.push({ x, y, vx: (Math.random() - 0.5) * 0.0006, vy: (Math.random() - 0.5) * 0.0006, r: 1.5 + Math.random() * 2.2 });
+      pts.push({ x, y, vx: (Math.random() - 0.5) * 0.0006, vy: (Math.random() - 0.5) * 0.0006, r: 1.5 + Math.random() * 2.2, ox: 0, oy: 0, ovx: 0, ovy: 0 });
     }
+  };
+  /* Cursor interaction: each point keeps drifting on its own path (x, y) and carries a separate
+     pixel offset (ox, oy). The cursor pushes the offset away and drags it along like a current;
+     a soft spring then eases it back, so the links and regression line flow with it. */
+  const FLOW = { radius: 190, push: 3400, drag: 5, spring: 13, damping: 4 };
+  const mouse = { cx: 0, cy: 0, x: 0, y: 0, vx: 0, vy: 0, on: false, fresh: true };
+  const posX = (p) => p.x * W + p.ox, posY = (p) => p.y * H + p.oy;
+  const flow = (dt) => {
+    if (mouse.on) {
+      const base = cv.getBoundingClientRect();
+      const x = mouse.cx - base.left, y = mouse.cy - base.top;
+      const ease = 1 - Math.exp(-12 * dt), cap = (v) => Math.max(-1200, Math.min(1200, v));
+      if (mouse.fresh) { mouse.vx = mouse.vy = 0; mouse.fresh = false; }
+      else {
+        mouse.vx += (cap((x - mouse.x) / dt) - mouse.vx) * ease;
+        mouse.vy += (cap((y - mouse.y) / dt) - mouse.vy) * ease;
+      }
+      mouse.x = x; mouse.y = y;
+    }
+    const damp = Math.exp(-FLOW.damping * dt);
+    pts.forEach((p) => {
+      let ax = -FLOW.spring * p.ox, ay = -FLOW.spring * p.oy;
+      if (mouse.on) {
+        const dx = posX(p) - mouse.x, dy = posY(p) - mouse.y, d = Math.hypot(dx, dy) || 1;
+        if (d < FLOW.radius) {
+          const f = (1 - d / FLOW.radius) ** 2;
+          ax += (dx / d) * FLOW.push * f + mouse.vx * FLOW.drag * f;
+          ay += (dy / d) * FLOW.push * f + mouse.vy * FLOW.drag * f;
+        }
+      }
+      p.ovx = (p.ovx + ax * dt) * damp; p.ovy = (p.ovy + ay * dt) * damp;
+      const ox = p.ox + p.ovx * dt, oy = p.oy + p.ovy * dt, bx = p.x * W, by = p.y * H;
+      // slide along the text block instead of being pushed behind the words
+      if (!inZone(bx + ox, by + oy) || inZone(posX(p), posY(p))) { p.ox = ox; p.oy = oy; }
+      else if (!inZone(bx + ox, by + p.oy)) { p.ox = ox; p.ovy = 0; }
+      else if (!inZone(bx + p.ox, by + oy)) { p.oy = oy; p.ovx = 0; }
+      else { p.ovx = p.ovy = 0; }
+    });
   };
   const draw = () => {
     const a1 = css("--accent"), a2 = css("--accent-2"), line = css("--line");
@@ -335,7 +373,7 @@
     ctx.globalAlpha = 1;
     // links between near points, skipped where they would cross the text
     for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
-      const ax = pts[i].x * W, ay = pts[i].y * H, bx = pts[j].x * W, by = pts[j].y * H;
+      const ax = posX(pts[i]), ay = posY(pts[i]), bx = posX(pts[j]), by = posY(pts[j]);
       const d = Math.hypot(ax - bx, ay - by);
       if (d < 120 && !crossesZone(ax, ay, bx, by)) {
         ctx.strokeStyle = a2; ctx.globalAlpha = (1 - d / 120) * 0.35;
@@ -345,7 +383,7 @@
     ctx.globalAlpha = 1;
     // least-squares fit, drawn everywhere except over the text block
     let sx = 0, sy = 0, sxy = 0, sxx = 0;
-    pts.forEach((p) => { sx += p.x; sy += p.y; sxy += p.x * p.y; sxx += p.x * p.x; });
+    pts.forEach((p) => { const x = posX(p) / W, y = posY(p) / H; sx += x; sy += y; sxy += x * y; sxx += x * x; });
     const n = pts.length, m = (n * sxy - sx * sy) / (n * sxx - sx * sx || 1), b = (sy - m * sx) / n;
     ctx.save();
     if (zone) {
@@ -365,13 +403,15 @@
     ctx.setLineDash([]); ctx.globalAlpha = 1;
     // points
     pts.forEach((p) => {
-      ctx.fillStyle = p.y > m * p.x + b ? a1 : a2;
+      ctx.fillStyle = posY(p) / H > m * (posX(p) / W) + b ? a1 : a2;
       ctx.globalAlpha = 0.9;
-      ctx.beginPath(); ctx.arc(p.x * W, p.y * H, p.r, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(posX(p), posY(p), p.r, 0, Math.PI * 2); ctx.fill();
     });
     ctx.globalAlpha = 1;
   };
-  const step = () => {
+  let last = 0;
+  const step = (now) => {
+    const dt = Math.min(0.033, Math.max(0.001, (now - last) / 1000)); last = now;
     pts.forEach((p) => {
       const nx = p.x + p.vx, ny = p.y + p.vy;
       if (nx < 0 || nx > 1) p.vx *= -1;
@@ -382,6 +422,7 @@
       }
       p.x += p.vx; p.y += p.vy;
     });
+    flow(dt);
     draw();
     if (heroVisible) requestAnimationFrame(step);
   };
@@ -396,6 +437,13 @@
       if (heroVisible && !was) requestAnimationFrame(step);
     }).observe(cv);
     requestAnimationFrame(step);
+    // mouse and pen only: touch drags are scrolling
+    addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      if (!mouse.on) mouse.fresh = true;
+      mouse.cx = e.clientX; mouse.cy = e.clientY; mouse.on = true;
+    }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", () => { mouse.on = false; });
   }
   // redraw once on theme change for reduced-motion users
   $("#themeToggle").addEventListener("click", () => reduced && draw());
